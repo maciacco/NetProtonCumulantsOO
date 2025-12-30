@@ -23,7 +23,7 @@ void ProcessTuple(const int smpl = 1, const int iVarMin = 363, const int iVarMax
     }
     if (!inVars) continue;
     const char* dir = kTriggerSel == 0x1 ? "MB" : "HM";
-    TFile *fin = TFile::Open(Form("%s/%s/LHC25ae_569878%d_var_%d.root", kResDir, dir, sample, iVar));
+    TFile *fin = TFile::Open(Form("%s/%s/LHC25ae_full_%d_var_%d.root", kResDir, dir, sample, iVar));
     if (!fin || fin->TestBit(TFile::kZombie)){
       std::cout << "no input, skip" << std::endl;
       skippedVar += 1;

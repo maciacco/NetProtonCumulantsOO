@@ -1,7 +1,7 @@
 #include <TFile.h>
 #include <ROOT/RDataFrame.hxx>
 
-void PlotMults(const char* fname = "results/out_file_posMix.root", const char* tname = "newtree"){
+void PlotMults(const char* fname = "../results/out_file.root", const char* tname = "newtree"){
   ROOT::EnableImplicitMT(4);
   ROOT::RDataFrame df(tname, fname);
   TFile *out = TFile::Open("mulPlotsOutFilePosMix.root", "recreate");

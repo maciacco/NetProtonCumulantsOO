@@ -110,7 +110,7 @@ constexpr const char* kSubsampleFlag = "_";
 const bool kMultV0M = true; //false;
 
 constexpr int kLimitSample = 0;
-constexpr int kLimitedSample = 20000000;
+constexpr int kLimitedSample = 10000000;
 const char *kDataDir = "data";
 const char *kResDir = "/home/mciacco/NetProtonCumulantsOO/mixEv/results";
 //const char *kResDir = "results";

@@ -104,13 +104,13 @@ constexpr const char* kPartLabelExtend[1] = {"Proton"};
 
 int colors[] = {kRed, kBlue, kGreen, kOrange, kViolet, kTeal, kCyan, kAzure, kMagenta};
 
-const char *kEffPrFile = "prEff_567911_";
+const char *kEffPrFile = "prEff_567911";
 constexpr float kDummyEffPr = 1.;
 constexpr const char* kSubsampleFlag = "_";
 const bool kMultV0M = true; //false;
 
 constexpr int kLimitSample = 0;
-constexpr int kLimitedSample = 50000000;
+constexpr int kLimitedSample = 80000000;
 const char *kDataDir = "data";
 const char *kResDir = "/home/mciacco/NetProtonCumulantsOO/results";
 //const char *kResDir = "results";
@@ -231,6 +231,7 @@ constexpr double kTrklBinsSmall[kNTrklBinsSmall + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 
 
 // systematics vars
 constexpr int kNVar = 43;
-constexpr int kVar[kNVar + 1] = {364, 81, 87, 93, 99, 105, 111, 117, 123, 129, 135, 141, 147, 153, 159, 327, 333, 339, 345, 351, 357, 363, 366, 369, 375, 381, 387, 393, 399, 567, 573, 579, 585, 591, 597, 603, 609, 615, 621, 627, 633, 639, 645};
+//constexpr int kVar[kNVar + 1] = {364, 81, 87, 93, 99, 105, 111, 117, 123, 129, 135, 141, 147, 153, 159, 327, 333, 339, 345, 351, 357, 363, 366, 369, 375, 381, 387, 393, 399, 567, 573, 579, 585, 591, 597, 603, 609, 615, 621, 627, 633, 639, 645};
+constexpr int kVar[kNVar] = {4, 40, 49, 58, 94, 121, 130, 139, 148, 166, 175, 193, 202, 211, 220, 238, 265, 283, 292, 328, 337, 355, 364, 373, 382, 400, 418, 445, 508, 517, 526, 535, 544, 553, 571, 580, 598, 616, 643, 652, 697, 706, 715};
 
 #endif

@@ -5,7 +5,7 @@
 #include <TFile.h>
 #include "utils.h"
 
-void AOD2TTreeCent(const char *inFile = "/data/mciacco/NetP/AO2D_LHC25ae_569878_merged", const char *outFile = "newTree_LHC25ae_569878", const bool isMC = false){
+void AOD2TTreeCent(const char *inFile = "../../../../data/mciacco/NetP/downloads/AO2D8", const char *outFile = "newTree_AO2D8", const bool isMC = false){
 //  TFile *fout = TFile::Open(Form("%s/%s.root", kResDir, outFile), "recreate");
 
   TFile *fout[kNCentBins];
@@ -84,11 +84,11 @@ void AOD2TTreeCent(const char *inFile = "/data/mciacco/NetP/AO2D_LHC25ae_569878_
 
     int64_t itrk = 0;
     for (int64_t ic = 0; ic < ncoll; ++ic) {
-      if (!(ic % 1000)) std::cout << ic << std::endl;
+      if (!(ic % 1000000)) std::cout << ic << std::endl;
       int it = 0;
 // std::cout << static_cast<int>(fV0Multiplicity) << std::endl;
       _tree_coll->GetEntry(ic);
-      if (static_cast<int>(fV0Multiplicity) < 0 || static_cast<int>(fV0Multiplicity) > 89) continue;
+      if (static_cast<int>(fV0Multiplicity) < 0 || static_cast<int>(fV0Multiplicity) > 79) continue;
       int iC = axCentTmp.FindBin(static_cast<int>(fV0Multiplicity)) - 1;
 //std::cout << iC << std::endl;
       tracks[iC]->Clear();
