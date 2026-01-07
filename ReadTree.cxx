@@ -271,7 +271,7 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
 
     int ic = hCentTmp.FindBin(cent + 0.005f);
     int ic_sm = hCentSmallTmp.FindBin(cent + 0.005f);
-    if (std::abs(fZvtxMask) > kZvtxCut || std::abs(fZvtxMask) < kZvtxCutMin) continue;
+    if (std::abs(fZvtxMask) > kZvtxCut[2] || std::abs(fZvtxMask) < kZvtxCutMin) continue;
 
     hCent[iS]->Fill(cent);
     hNtrkl[iS]->Fill(fCBMultiplicity);
@@ -289,6 +289,10 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
       qPr_5_tmp[0] = 0, qPr_5_tmp[1] = 0;
       qPr_6_tmp[0] = 0, qPr_6_tmp[1] = 0;
       nPr[0] = 0, nPr[1] = 0;
+
+// std::cout << "zvts cut --> " << static_cast<int>(kZvtxCut[id_vect[iVar][5]]) << std::endl;
+      // variation on z vtx
+      if (std::abs(fZvtxMask) > kZvtxCut[id_vect[iVar][5]]) continue;
 
       // std::cout << "Ntracks = " << tracks->GetEntries() << std::endl;
       for (int itrk = 0; itrk < tracks->GetEntries(); ++itrk) {
@@ -315,11 +319,12 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
             continue;
           }
         }
+//        std::cout << "pid cut --> "<< kOuterPIDcut[id_vect[iVar][4]] << std::endl;
         if (!(
             std::abs(trk_tmp->fPt) > kPtLowLimitPr && std::abs(trk_tmp->fPt) < kTOFptCut &&
             (trk_tmp->fEtaMask < kEtaCut && trk_tmp->fEtaMask > -kEtaCut) &&
             (trk_tmp->fEtaMask < -kEtaCutMin || trk_tmp->fEtaMask > kEtaCutMin) &&
-            (std::abs(trk_tmp->fOuterPID) < 3.f)
+            (std::abs(trk_tmp->fOuterPID) < kOuterPIDcut[id_vect[iVar][4]])
             )
         ) continue;
         if (

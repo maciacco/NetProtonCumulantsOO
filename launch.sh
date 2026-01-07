@@ -12,7 +12,7 @@ ReadTree("newTree_LHC25h3_567911", "LHC25h3_567911", ${min}, ${max}, true, true)
 ///ReadTree("newTree_LHC22f3_20250221", "LHC22f3_wd", ${min}, ${max}, true, 1)
 
 .L PrEffwFD.cxx
-PrEffwFD("LHC25h3_5679110_var", "", "prEff_567911", ${min}, ${max})
+PrEffwFD("LHC25h3_5679110_var", "", "prEff_567911_vtx_8", ${min}, ${max})
 
 //.L ReadTree.cxx
 //ReadTree("newTree_LHC25ae_569878", "LHC25ae_569878", ${min}, ${max}, false)

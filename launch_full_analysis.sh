@@ -7,7 +7,7 @@ for i in ${sys_vars[@]}; do
 
     v_po=$[ ${i} + 1 ]
 
-    . launch.sh ${i} ${v_po}
+#    . launch.sh ${i} ${v_po}
 
 done
 

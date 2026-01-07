@@ -110,7 +110,7 @@ constexpr const char* kSubsampleFlag = "_";
 const bool kMultV0M = true; //false;
 
 constexpr int kLimitSample = 0;
-constexpr int kLimitedSample = 80000000;
+constexpr int kLimitedSample = 80;
 const char *kDataDir = "data";
 const char *kResDir = "/home/mciacco/NetProtonCumulantsOO/results";
 //const char *kResDir = "results";
@@ -168,8 +168,9 @@ constexpr int8_t kEtaCut = 80;
 constexpr int8_t kEtaCutMin = 0;
 constexpr float kPtLowLimitPr = 0.5f;
 constexpr float kTOFptCut = 1.5f;
-constexpr int8_t kZvtxCut = 100;
+constexpr int8_t kZvtxCut[] = {80, 90, 100};
 constexpr int8_t kZvtxCutMin = 0;
+constexpr float kOuterPIDcut[] = {2.f, 2.5f, 3.f};
 
 // variations
 // tpc cls
