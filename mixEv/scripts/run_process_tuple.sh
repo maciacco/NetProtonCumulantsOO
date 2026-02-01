@@ -1,8 +1,10 @@
 iS="$1"
+vmin=$2
+vmax=$3
 
 root -b -l <<EOF
 .L ProcessTupleSingleParticleHighOrder.cxx+
-ProcessTupleSingleParticleHighOrder($iS, 364, 365, false)
+ProcessTupleSingleParticleHighOrder($iS, $vmin, $vmax, false)
 //.L ProcessTuple.cxx+
 //ProcessTuple($iS, 81, 82, true)
 .q

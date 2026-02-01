@@ -103,12 +103,14 @@ void Analysis(const char* period = "18", const char* obs = "k2k1")
 
     #ifdef FILL_MC
       double k2sk_small_gen[kNSample][100];
+      double k1_small_gen[kNSample][100];
       double k2_small_gen[kNSample][100];
       double k3_small_gen[kNSample][100];
       double k4_small_gen[kNSample][100];
       double k5_small_gen[kNSample][100];
       double k6_small_gen[kNSample][100];
       double k2sk_gen[10][kNSample];
+      double k1_gen[10][kNSample];
       double k2_gen[10][kNSample];
       double k3_gen[10][kNSample];
       double k4_gen[10][kNSample];
@@ -316,6 +318,7 @@ void Analysis(const char* period = "18", const char* obs = "k2k1")
                                   - (120. * Q3_small * powI(Q1_small, 3)) + (30. * powI(Q2_small, 3)) - (270. * powI(Q2_small, 2) * powI(Q1_small, 2)) + (360. * Q2_small * powI(Q1_small, 4)) - (120. * powI(Q1_small, 6));
 
         #ifdef FILL_MC
+          k1_small_gen[sample][i - 1] = N1->GetBinContent(i);
           k2sk_small_gen[sample][i - 1] = N1p->GetBinContent(i);
           k2_small_gen[sample][i - 1] = N2->GetBinContent(i) - powI(N1->GetBinContent(i), 2);
           k3_small_gen[sample][i - 1] = N3->GetBinContent(i) - (3. * N2->GetBinContent(i) * N1->GetBinContent(i)) + (2. * powI(N1->GetBinContent(i), 3));
@@ -338,6 +341,7 @@ void Analysis(const char* period = "18", const char* obs = "k2k1")
         k6[i - 1][sample] = cbwc(k6_small[sample], i - 1, kMultV0M ? hCent : hNtrkl);
 
         #ifdef FILL_MC
+          k1_gen[i - 1][sample] = cbwc(k1_small_gen[sample], i - 1, kMultV0M ? hCent : hNtrkl);
           k2sk_gen[i - 1][sample] = cbwc(k2sk_small_gen[sample], i - 1, kMultV0M ? hCent : hNtrkl);
           k2_gen[i - 1][sample] = cbwc(k2_small_gen[sample], i - 1, kMultV0M ? hCent : hNtrkl);
           k3_gen[i - 1][sample] = cbwc(k3_small_gen[sample], i - 1, kMultV0M ? hCent : hNtrkl);
@@ -405,7 +409,7 @@ void Analysis(const char* period = "18", const char* obs = "k2k1")
         else if (obs_str == "k4k2") cumulant_ratio(mean_gen, rms_gen, k2_gen[i - 1], k4_gen[i - 1], nSkip);
         else if (obs_str == "k6k2") cumulant_ratio(mean_gen, rms_gen, k2_gen[i - 1], k6_gen[i - 1], nSkip);
         else if (obs_str == "k2sk") cumulant(mean_gen, rms_gen, k2_gen[i - 1], k2sk_gen[i - 1], nSkip);
-        //else if (obs_str == "k1") cumulant(mean_gen, rms_gen, k2_gen[i - 1], k1_gen[i - 1], nSkip);
+        else if (obs_str == "k1") cumulant(mean_gen, rms_gen, k2_gen[i - 1], k1_gen[i - 1], nSkip);
         else if (obs_str == "k2") cumulant(mean_gen, rms_gen, k2_gen[i - 1], k2_gen[i - 1], nSkip);
         else if (obs_str == "k3") cumulant(mean_gen, rms_gen, k2_gen[i - 1], k3_gen[i - 1], nSkip);
         else if (obs_str == "k4") cumulant(mean_gen, rms_gen, k2_gen[i - 1], k4_gen[i - 1], nSkip);

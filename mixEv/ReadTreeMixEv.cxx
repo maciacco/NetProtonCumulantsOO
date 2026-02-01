@@ -68,7 +68,7 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
 
   const char* dir = kTriggerSel == 0x1 ? "MB" : "HM";
 
-  TFile f(Form("%s/%s.root", /*kResDir, */"/home/mciacco/NetProtonCumulantsOO/results", fname));
+  TFile f(Form("%s/%s.root", /*kResDir, */ /*"/home/mciacco/NetProtonCumulantsOO/results"*/ "/data/mciacco/NetP/downloadsPosMix", fname));
   TFile fo(Form("%s/%s.root", kResDir, ofname), "recreate");
 
 
@@ -214,7 +214,7 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
         //double frac_pap = npap_tmp / ntrk_tmp; // fraction of protons in tracks
         if (gRandom->Uniform(ntrk_tmp) < npap_tmp) { // && npap_tmp > 0 && ntrk_tmp > 0) {
           int rndm_idx = gRandom->Uniform(static_cast<int>(evq[ievSamp].fTracks.size()));
-          if (evq[ievSamp].fTracks[rndm_idx].fPt < -0.4 && evq[ievSamp].fTracks[rndm_idx].fPt > -1.6) // for pos Mix :: TODO: change to < for neg tracks mixing
+          if (evq[ievSamp].fTracks[rndm_idx].fPt > 0.4 && evq[ievSamp].fTracks[rndm_idx].fPt < 1.6) // for pos Mix :: TODO: change to < for neg tracks mixing
             evMxd.fTracks.emplace_back(evq[ievSamp].fTracks[rndm_idx]);
         }
         inspectedEvents++;

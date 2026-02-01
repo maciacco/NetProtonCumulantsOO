@@ -15,9 +15,23 @@
 #include <TClonesArray.h>
 #include <vector>
 #include <map>
+#include <TGraphErrors.h>
+
+const char* antimatt_str[]{"a", "m"};
+const char* param_str[]{"m", "s"};
 
 void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp_noTOF", const int iVarMin = 526, const int iVarMax = 527, const bool isMC = false, const bool isMCeff = false, const char source = kSources::kPrim)
 {
+  TFile* f_calib_pid[2];
+  f_calib_pid[0] = TFile::Open("pid_dat.root");
+  f_calib_pid[1] = TFile::Open("pid_mc.root");
+
+  TGraphErrors* g_calib_pid[2][2];
+  for (int i{0}; i < 2; ++i){
+    for (int j{0}; j < 2; ++j)
+      g_calib_pid[i][j] = static_cast<TGraphErrors*>(f_calib_pid[isMC]->Get(Form("calib_%s_%s", antimatt_str[i], param_str[j])));
+  }
+
 //  ROOT::EnableImplicitMT(10);
 
   TStopwatch w;
@@ -30,15 +44,15 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
       if (iV == kVar[iV2]) {
         var_vect.push_back(iV);
 
-        int iTPCcls = iV % kNTPCcls;
-        int iChi2TPC = (iV / kNTPCcls) % kNChi2TPC;
-        int iDCAxy = (iV / kNTPCcls / kNChi2TPC) % kNDCAxy;
-        int iDCAz = (iV / kNTPCcls / kNChi2TPC / kNDCAxy) % kNDCAz;
-        int iITSPID = (iV / kNTPCcls / kNChi2TPC / kNDCAxy / kNDCAz) % kNITSPID;
-        int iTPCPID = (iV / kNTPCcls / kNChi2TPC / kNDCAxy / kNDCAz / kNITSPID) % kNTPCPID;
+        int iTPCcls = (iV / kNTPCcls / kNChi2TPC / kNDCAxy / kNDCAz / kNITSPID) % kNTPCcls;
+        int iChi2TPC = (iV / kNChi2TPC / kNDCAxy / kNDCAz / kNITSPID) % kNChi2TPC;
+        int iDCAxy = (iV / kNDCAxy / kNDCAz / kNITSPID) % kNDCAxy;
+        int iDCAz = (iV / kNDCAz / kNITSPID) % kNDCAz;
+        int iITSPID = (iV / kNDCAz) % kNITSPID;
+        int iTPCPID = (iV) % kNTPCPID;
         std::vector<int> ids({iTPCcls, iChi2TPC, iDCAxy, iDCAz, iITSPID, iTPCPID});
         id_vect.emplace(std::make_pair(iV, ids));
-        std::cout << iTPCcls << "\t" << iChi2TPC << "\t" << iDCAxy << "\t" << iDCAz << std::endl;
+        std::cout << iTPCcls << "\t" << iChi2TPC << "\t" << iDCAxy << "\t" << iDCAz << "\t" << iITSPID << "\t" << iTPCPID << std::endl;
       }
     }
   }
@@ -51,7 +65,7 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
   const char* dir = kTriggerSel == 0x1 ? "MB" : "HM";
 
   TFile *fEffPr = isMCeff ? nullptr : TFile::Open(Form("%s/%s/%s_%d_%d.root", kResDir, dir, kEffPrFile, iVarMin, iVarMax)); // TODO: change after MC closure
-  TFile f(Form("%s/%s.root", kResDir, fname));
+  TFile f(Form("%s/%s.root", kResDir /*"/home/mciacco/NetProtonCumulantsOO/mixEv/results"*/, fname)); //  TODO: change back after run on mixed event
 
   const int nF = iVarMax - iVarMin;
   TFile ***o = new TFile**[nSample];
@@ -228,6 +242,7 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
   TH1D hCentTmp("hCentTmp", "hCentTmp", kNCentBins, kCentBins);
   TH1D hCentSmallTmp("hCentSmallTmp", "hCentSmallTmp", kNCentBinsSmallTmp, kCentBinsSmallTmp);
   TH1D hEtaTmp("hEtaTmp", "hEtaTmp", kNEtaBins, etaBins);
+  TH1D hPtTmp("hPtTmp", "hPtTmp", kNBinsPt, ptBins);
 
   // Event loop
   // variables to fill in loop
@@ -253,6 +268,8 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
 
     Long64_t tentry = t->LoadTree(e);
     t->GetEntry(tentry);
+
+//    if (static_cast<int>(fCBMultiplicity < 6)) continue; // only for checks on secondary population of events
 
     if (static_cast<int>(fCentrality) > 79) continue;
     double cent = hCentSmallTmp.GetBinCenter(static_cast<int>(fCentrality) + 1);
@@ -319,12 +336,18 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
             continue;
           }
         }
+//        int im = trk_tmp->fPt > 0 ? 1 : 0;
+//        int pt_bin = hPtTmp.FindBin(std::abs(trk_tmp->fPt));
+//        std::cout << "im = " << im << ", pt_bin = " << pt_bin << ", pt = " << trk_tmp->fPt << ", calib[0]" << g_calib_pid[im][0]->GetPointY(pt_bin - 1) << std::endl;
 //        std::cout << "pid cut --> "<< kOuterPIDcut[id_vect[iVar][4]] << std::endl;
         if (!(
             std::abs(trk_tmp->fPt) > kPtLowLimitPr && std::abs(trk_tmp->fPt) < kTOFptCut &&
             (trk_tmp->fEtaMask < kEtaCut && trk_tmp->fEtaMask > -kEtaCut) &&
-            (trk_tmp->fEtaMask < -kEtaCutMin || trk_tmp->fEtaMask > kEtaCutMin) &&
-            (std::abs(trk_tmp->fOuterPID) < kOuterPIDcut[id_vect[iVar][4]])
+            (trk_tmp->fEtaMask < -kEtaCutMin || trk_tmp->fEtaMask > kEtaCutMin) 
+              //&&
+// UNCOMMENT IF NOT USING RECENTERING OF PID
+// (std::abs((trk_tmp->fOuterPID) < kOuterPIDcut[id_vect[iVar][4]]
+//            (std::abs((trk_tmp->fOuterPID - g_calib_pid[im][0]->GetPointY(pt_bin - 1)) / g_calib_pid[im][1]->GetPointY(pt_bin - 1)) < kOuterPIDcut[id_vect[iVar][4]])
             )
         ) continue;
         if (
@@ -339,13 +362,17 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
           if (isMC) {
             if (!trk_tmp->fIsReco || trk_tmp->fGenPt < -998.f) continue;
           }
+// UNCOMMENT IF NOT USING RECENTERING OF PID
           int im = trk_tmp->fPt > 0 ? 1 : 0;
           float eta_ = static_cast<float>(trk_tmp->fEtaMask) / 100.f;
           int ie = hEtaTmp.FindBin(eta_);
-          // std::cout << im << "\t" << ic - 1 << "\t" << ie - 1 << "\t" << iVar - iVarMin << std::endl;
+
+         // std::cout << im << "\t" << ic - 1 << "\t" << ie - 1 << "\t" << iVar - iVarMin << std::endl;
           double eff = fEffPr ? hEffPr[im][ic - 1][ie - 1][iS][iVar - iVarMin]->GetBinContent(hEffPr[im][ic - 1][ie - 1][iS][iVar - iVarMin]->FindBin(std::abs(trk_tmp->fPt))) : kDummyEffPr;
           if (fEffPr && eff < 1.e-12) continue;
-          // if (im > 0.5 && !isMC) {eff *= 0.96;} // test systematic effect on k1
+//          if (im > 0.5 && !isMC && std::abs(trk_tmp->fPt) >= 1.f) {eff *= 0.97;} // test systematic effect on k1: TODO: remove for final results
+
+// im == 1 ? im =  0 : im = 1; // TODO: remove for standard analysis: used only for pos mixing
           hRecProton[im][iVar - iVarMin]->Fill(cent, std::abs(trk_tmp->fPt), eta_, 1./eff);
           hRecProtonTrkl[im][iVar - iVarMin]->Fill(fCBMultiplicity, std::abs(trk_tmp->fPt), eta_, 1./eff);
           qPr_1_tmp[im] += (1. / eff);

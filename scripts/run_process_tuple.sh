@@ -4,7 +4,7 @@ vmax=$3
 
 root -b -l <<EOF
 //.L ProcessTupleSingleParticleHighOrder.cxx+
-//ProcessTupleSingleParticleHighOrder($iS, 81, 82, false)
+//ProcessTupleSingleParticleHighOrder($iS, $vmin, $vmax, false)
 .L ProcessTuple.cxx+
 ProcessTuple($iS, $vmin, $vmax, false) // TODO: change for data processing
 .q

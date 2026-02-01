@@ -109,9 +109,9 @@ constexpr float kDummyEffPr = 1.;
 constexpr const char* kSubsampleFlag = "_";
 const bool kMultV0M = true; //false;
 
-constexpr int kLimitSample = 0;
-constexpr int kLimitedSample = 10000000;
-const char *kDataDir = "data";
+constexpr int kLimitSample = 1;
+constexpr int kLimitedSample = 100000000;
+const char *kDataDir = "../../../../data/mciacco/NetP/downloadsPosMix/";
 const char *kResDir = "/home/mciacco/NetProtonCumulantsOO/mixEv/results";
 //const char *kResDir = "results";
 const char *kCalibDir = "calib";
@@ -231,6 +231,6 @@ constexpr double kTrklBinsSmall[kNTrklBinsSmall + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 
 
 // systematics vars
 constexpr int kNVar = 42;
-constexpr int kVar[kNVar + 1] = {364, 81, 87, 93, 99, 105, 111, 117, 123, 129, 135, 141, 147, 153, 159, 327, 333, 339, 345, 351, 357, 363, 369, 375, 381, 387, 393, 399, 567, 573, 579, 585, 591, 597, 603, 609, 615, 621, 627, 633, 639, 645};
+constexpr int kVar[kNVar + 1] = {368, 81, 87, 93, 99, 105, 111, 117, 123, 129, 135, 141, 147, 153, 159, 327, 333, 339, 345, 351, 357, 363, 369, 375, 381, 387, 393, 399, 567, 573, 579, 585, 591, 597, 603, 609, 615, 621, 627, 633, 639, 645};
 
 #endif

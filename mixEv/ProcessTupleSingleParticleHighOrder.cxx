@@ -25,7 +25,7 @@ void ProcessTupleSingleParticleHighOrder(const int smpl = 0, const int iVarMin =
     }
     if (!inVars) continue;
     const char* dir = kTriggerSel == 0x1 ? "MB" : "HM";
-    TFile *fin = TFile::Open(Form("%s/%s/LHC25ae_fullEvMix_%d_var_%d.root", "/home/mciacco/NetProtonCumulantsOO/results" /*kResDir*/, dir, sample, iVar));
+    TFile *fin = TFile::Open(Form("%s/%s/LHC25ae_fullEv_%d_var_%d.root", "/home/mciacco/NetProtonCumulantsOO/results" /*kResDir*/, dir, sample, iVar));
 //    std::cout << fin->GetName() << std::endl;
 //    fin->ls();
     if (!fin || fin->TestBit(TFile::kZombie)){

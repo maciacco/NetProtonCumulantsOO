@@ -32,7 +32,7 @@ Double_t GausDExp(Double_t *x, Double_t *par)
   return f;
 }
 
-void Purity(const char *inFile = "LHC25ae_purity", const char* outFile = "outPID_pid"){
+void Purity(const char *inFile = /*"LHC25h3_567911_pid0_var_368"*/ "outfile", const char* outFile = "outPID_pid_data"){
   TFile *_file0 = TFile::Open(Form("%s/MB/%s.root", kResDir, inFile));
   TFile *fout = TFile::Open(Form("%s.root", outFile), "recreate");
   TH3D *outerPID[2]{nullptr};
@@ -70,7 +70,7 @@ void Purity(const char *inFile = "LHC25ae_purity", const char* outFile = "outPID
         fit->SetParLimits(6, -10., 10.);
 
 //        outerPID_proj->Fit("fit", "MRL+", "", -2., 2.);
-       outerPID_proj->Fit("fit", "MRL+", "", iP != 100 ? -4. : -4., 4.);
+       outerPID_proj->Fit("fit", "MRL+", "", iP != 100 ? -4. : -4., 4.); // TODO: change upper to 4
        outerPID_proj->Fit("fit", "MRL+", "", iP != 100 ? -4. : -4., 4.);
 //        outerPID_proj->Fit("fit", "MRL+", "", iP < 10 ? -3.1 : -3.9, 4.);
       }
@@ -83,7 +83,7 @@ void Purity(const char *inFile = "LHC25ae_purity", const char* outFile = "outPID
         fit->SetParLimits(0, 1., 1.e7);
         fit->SetParLimits(1, -1., 1.);
         fit->SetParLimits(2, 0.5, 2.);
-        outerPID_proj->Fit("fit", "MRL+", "", -3., 4.);
+        outerPID_proj->Fit("fit", "MRL+", "", -4., 4.); // TODO: change upepr to 4
       }
       TF1 *sig = nullptr;
       if (iP != 100) sig = new TF1("sig", GausDExp, -4., 4., 5);
