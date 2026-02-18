@@ -4,7 +4,7 @@
 #include <TClonesArray.h>
 #include <iostream>
 
-void AOD2TTree(const char *inFile = "AO2Dmc"/*"AO2D_LHC25ae_569878_merged"*/, const char *outFile = "newTreemc"/*"newTree_LHC25ae_569878"*/, const bool isMC = true){
+void AOD2TTree(const char *inFile = "../../../../data/mciacco/NetP/downloadsSmall/AO2Dmcmerged"/*"AO2D_LHC25ae_569878_merged"*/, const char *outFile = "newTree_LHC25h3_613747" /*"newTree_LHC25ae_569878"*/, const bool isMC = true){
   TFile *fout = TFile::Open(Form("%s/%s.root", kResDir, outFile), "recreate");
 
   TTree *new_tree = new TTree("newtree", "new tree");

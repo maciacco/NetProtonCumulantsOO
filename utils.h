@@ -104,7 +104,7 @@ constexpr const char* kPartLabelExtend[1] = {"Proton"};
 
 int colors[] = {kRed, kBlue, kGreen, kOrange, kViolet, kTeal, kCyan, kAzure, kMagenta};
 
-const char *kEffPrFile = "prEff_567911";
+const char *kEffPrFile = "prEff_613747"; // TODO:revert name for usual runs
 constexpr float kDummyEffPr = 1.;
 constexpr const char* kSubsampleFlag = "_";
 const bool kMultV0M = true; //false;
@@ -231,9 +231,10 @@ constexpr int kNTrklBinsSmall = 51;
 constexpr double kTrklBinsSmall[kNTrklBinsSmall + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 200};
 
 // systematics vars
-constexpr int kNVar = 47;
+constexpr int kNVar = 47; // TODO: revert to 47
 //constexpr int kVar[kNVar + 1] = {364, 81, 87, 93, 99, 105, 111, 117, 123, 129, 135, 141, 147, 153, 159, 327, 333, 339, 345, 351, 357, 363, 366, 369, 375, 381, 387, 393, 399, 567, 573, 579, 585, 591, 597, 603, 609, 615, 621, 627, 633, 639, 645};
-constexpr int kVar[kNVar] = {368,
+constexpr int kVar[kNVar] = {// TODO: remove from vector
+368,
 6, 10, 29, 42, 58, 72, 98, 100, 128, 145, 148, 168, 171, 205, 208, 237, 244, 285, 290, 291, 300, 312, 332,
 334, 335, 347, 356, 371, 377, 407, 424, 456, 458, 470, 472, 486, 514, 515, 528, 557, 563, 599, 610, 628, 640, 701};
 

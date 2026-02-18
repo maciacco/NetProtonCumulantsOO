@@ -1,3 +1,5 @@
+// TODO: change back the mismatch between Gen and Reco (done for thefist)
+
 #include <TFile.h>
 #include <TTree.h>
 #include <TBranch.h>
@@ -53,6 +55,7 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
   kMultBinsMix[8] = std::vector<double>({0, 1, 2, 3, 4, 5, 6, 7, 8, 200});
 */
 
+/*
   kMultBinsMix[0] = std::vector<double>({0, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 35, 38, 200});
   kMultBinsMix[1] = std::vector<double>({0, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 29, 200});
   kMultBinsMix[2] = std::vector<double>({0, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 23, 200});
@@ -61,14 +64,47 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
   kMultBinsMix[5] = std::vector<double>({0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 200});
   kMultBinsMix[6] = std::vector<double>({0, 2, 3, 4, 5, 6, 7, 8, 10, 200});
   kMultBinsMix[7] = std::vector<double>({0, 1, 2, 3, 4, 5, 6, 7, 8, 200});
+*/
 
+/*
+  kMultBinsMix[0] = std::vector<double>({0, 17, 20, 22, 23, 25, 27, 29, 31, 35, 2000});
+  kMultBinsMix[1] = std::vector<double>({0, 12, 14, 16, 17, 19, 20, 22, 23, 26, 2000});
+  kMultBinsMix[2] = std::vector<double>({0, 9, 10, 12, 13, 14, 15, 17, 18, 21, 2000});
+  kMultBinsMix[3] = std::vector<double>({0, 6, 8, 9, 10, 11, 12, 13, 15, 17, 2000});
+  kMultBinsMix[4] = std::vector<double>({0, 4, 6, 7, 8, 9, 10, 11, 13, 2000});
+  kMultBinsMix[5] = std::vector<double>({0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2000});
+  kMultBinsMix[6] = std::vector<double>({0, 1, 2, 3, 4, 5, 6, 7, 2000});
+  kMultBinsMix[7] = std::vector<double>({0, 1, 2, 3, 4, 5, 7, 2000});
+*/
+
+// DATA OO
+  kMultBinsMix[0] = std::vector<double>({0, 17, 20, 22, 24, 26, 27, 29, 32, 36, 2000});
+  kMultBinsMix[1] = std::vector<double>({0, 12, 14, 16, 17, 19, 20, 22, 24, 27, 2000});
+  kMultBinsMix[2] = std::vector<double>({0, 9, 11, 12, 13, 14, 16, 17, 19, 21, 2000});
+  kMultBinsMix[3] = std::vector<double>({0, 6, 8, 9, 10, 11, 12, 13, 15, 17, 2000});
+  kMultBinsMix[4] = std::vector<double>({0, 2, 4, 6, 7, 8, 9, 10, 12, 14, 2000});
+  kMultBinsMix[5] = std::vector<double>({0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 2000});
+  kMultBinsMix[6] = std::vector<double>({0, 1, 2, 3, 4, 5, 6, 7, 8, 2000});
+  kMultBinsMix[7] = std::vector<double>({0, 1, 2, 3, 4, 5, 7, 2000});
+
+
+// SIM THEFIST
+/*  kMultBinsMix[0] = std::vector<double>({0, 16, 18, 19, 20, 21, 22, 24, 25, 27, 2000});
+  kMultBinsMix[1] = std::vector<double>({0, 11, 13, 14, 15, 16, 17, 18, 19, 21, 2000});
+  kMultBinsMix[2] = std::vector<double>({0, 8, 10, 11, 12, 13, 14, 15, 17, 2000});
+  kMultBinsMix[3] = std::vector<double>({0, 6, 7, 8, 9, 10, 11, 12, 14, 2000});
+  kMultBinsMix[4] = std::vector<double>({0, 4, 5, 6, 7, 8, 9, 10, 11, 2000});
+  kMultBinsMix[5] = std::vector<double>({0, 3, 4, 5, 6, 7, 8, 9, 2000});
+  kMultBinsMix[6] = std::vector<double>({0, 2, 3, 4, 5, 6, 7, 2000});
+  kMultBinsMix[7] = std::vector<double>({0, 2, 3, 4, 5, 6, 2000});
+*/
 
   TStopwatch w;
   w.Start();
 
   const char* dir = kTriggerSel == 0x1 ? "MB" : "HM";
 
-  TFile f(Form("%s/%s.root", /*kResDir, */ /*"/home/mciacco/NetProtonCumulantsOO/results"*/ "/data/mciacco/NetP/downloadsPosMix", fname));
+  TFile f(Form("%s/%s.root", /*kResDir, */ /*"/home/mciacco/NetProtonCumulantsOO/results" */"/data/mciacco/NetP/downloadsSmall", fname)); // TODO: change dir for mixing in real data
   TFile fo(Form("%s/%s.root", kResDir, ofname), "recreate");
 
 
@@ -214,7 +250,7 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
         //double frac_pap = npap_tmp / ntrk_tmp; // fraction of protons in tracks
         if (gRandom->Uniform(ntrk_tmp) < npap_tmp) { // && npap_tmp > 0 && ntrk_tmp > 0) {
           int rndm_idx = gRandom->Uniform(static_cast<int>(evq[ievSamp].fTracks.size()));
-          if (evq[ievSamp].fTracks[rndm_idx].fPt > 0.4 && evq[ievSamp].fTracks[rndm_idx].fPt < 1.6) // for pos Mix :: TODO: change to < for neg tracks mixing
+          if (evq[ievSamp].fTracks[rndm_idx].fPt < -0.4 && evq[ievSamp].fTracks[rndm_idx].fPt > -1.6) // for pos Mix :: TODO: change to < for neg tracks mixing
             evMxd.fTracks.emplace_back(evq[ievSamp].fTracks[rndm_idx]);
         }
         inspectedEvents++;

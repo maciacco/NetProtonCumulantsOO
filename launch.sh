@@ -7,14 +7,14 @@ root -b -l <<EOF
 
 // TODO: reactivate after closure
 .L ReadTree.cxx
-ReadTree(/*"newTree_LHC25h3_567911"*/ "newTreemc", "LHC25h3_567911", ${min}, ${max}, true, true)
+ReadTree("newTree_LHC25h3_613747" /*"newTreemc"*/, "LHC25h3_613747", ${min}, ${max}, true, true)
 
 ///.L ReadTree.cxx
 ///ReadTree("newTree_LHC22f3_20250221", "LHC22f3_wd", ${min}, ${max}, true, 1)
 
 // TODO: reactivate after closure
 .L PrEffwFD.cxx
-PrEffwFD("LHC25h3_5679110_var", "", "prEff_567911", ${min}, ${max})
+PrEffwFD("LHC25h3_6137470_var", "", "prEff_613747", ${min}, ${max})
 
 //.L ReadTree.cxx
 //ReadTree("newTree_LHC25h3_567911", "LHC25ae_full", ${min}, ${max}, true, false)

@@ -1,3 +1,8 @@
+#. launch_mix.sh 363 364 "../../../../home/mciacco/NetProtonCumulantsOO/data/newTree4" "LHC25ae_fullEv_4"
+#. launch_mix.sh 363 364 "../../../../home/mciacco/NetProtonCumulantsOO/data/newTree5" "LHC25ae_fullEv_5"
+#. launch_mix.sh 363 364 "../../../../home/mciacco/NetProtonCumulantsOO/data/newTree6" "LHC25ae_fullEv_6"
+#. launch_mix.sh 363 364 "../../../../home/mciacco/NetProtonCumulantsOO/data/newTree7" "LHC25ae_fullEv_7"
+
 . launch_mix.sh 363 364 "newTree_LHC25ae_full_0" "LHC25ae_fullEv_0_"
 . launch_mix.sh 363 364 "newTree_LHC25ae_full_1" "LHC25ae_fullEv_1_"
 . launch_mix.sh 363 364 "newTree_LHC25ae_full_2" "LHC25ae_fullEv_2_"
@@ -6,4 +11,5 @@
 . launch_mix.sh 363 364 "newTree_LHC25ae_full_5" "LHC25ae_fullEv_5_"
 . launch_mix.sh 363 364 "newTree_LHC25ae_full_6" "LHC25ae_fullEv_6_"
 . launch_mix.sh 363 364 "newTree_LHC25ae_full_7" "LHC25ae_fullEv_7_"
+
 #. launch_mix.sh 364 365 "newTree_LHC17pphm_1" "LHC25ae_1_HM"

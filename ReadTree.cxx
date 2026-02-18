@@ -65,7 +65,7 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
   const char* dir = kTriggerSel == 0x1 ? "MB" : "HM";
 
   TFile *fEffPr = isMCeff ? nullptr : TFile::Open(Form("%s/%s/%s_%d_%d.root", kResDir, dir, kEffPrFile, iVarMin, iVarMax)); // TODO: change after MC closure
-  TFile f(Form("%s/%s.root", kResDir /*"/home/mciacco/NetProtonCumulantsOO/mixEv/results"*/, fname)); //  TODO: change back after run on mixed event
+  TFile f(Form("%s/%s.root", /*kResDir*/ /*"/data/mciacco/NetP/downloadsSmall"*/ "/home/mciacco/NetProtonCumulantsOO/mixEv/results", fname)); //  TODO: change back after run on mixed event
 
   const int nF = iVarMax - iVarMin;
   TFile ***o = new TFile**[nSample];
@@ -288,7 +288,7 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
 
     int ic = hCentTmp.FindBin(cent + 0.005f);
     int ic_sm = hCentSmallTmp.FindBin(cent + 0.005f);
-    if (std::abs(fZvtxMask) > kZvtxCut[2] || std::abs(fZvtxMask) < kZvtxCutMin) continue;
+    if (std::abs(fZvtxMask) > kZvtxCut[2] || std::abs(fZvtxMask) < kZvtxCutMin) continue; // TODO: uncomment for usual runs
 
     hCent[iS]->Fill(cent);
     hNtrkl[iS]->Fill(fCBMultiplicity);
@@ -309,7 +309,8 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
 
 // std::cout << "zvts cut --> " << static_cast<int>(kZvtxCut[id_vect[iVar][5]]) << std::endl;
       // variation on z vtx
-      if (std::abs(fZvtxMask) > kZvtxCut[id_vect[iVar][5]]) continue;
+
+      if (std::abs(fZvtxMask) > kZvtxCut[id_vect[iVar][5]]) continue; // TODO: uncomment for usual runs
 
       // std::cout << "Ntracks = " << tracks->GetEntries() << std::endl;
       for (int itrk = 0; itrk < tracks->GetEntries(); ++itrk) {
@@ -342,19 +343,24 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
 //        std::cout << "pid cut --> "<< kOuterPIDcut[id_vect[iVar][4]] << std::endl;
         if (!(
             std::abs(trk_tmp->fPt) > kPtLowLimitPr && std::abs(trk_tmp->fPt) < kTOFptCut &&
+// ONLY FOR NEGATIVE TRACKS!!! TODO: REMOV EFOR USUAL RUNS
+            trk_tmp->fPt < 0 &&
             (trk_tmp->fEtaMask < kEtaCut && trk_tmp->fEtaMask > -kEtaCut) &&
-            (trk_tmp->fEtaMask < -kEtaCutMin || trk_tmp->fEtaMask > kEtaCutMin) 
-              //&&
+            (trk_tmp->fEtaMask < -kEtaCutMin || trk_tmp->fEtaMask > kEtaCutMin)
+              &&
 // UNCOMMENT IF NOT USING RECENTERING OF PID
-// (std::abs((trk_tmp->fOuterPID) < kOuterPIDcut[id_vect[iVar][4]]
+              (std::abs(trk_tmp->fOuterPID) < kOuterPIDcut[id_vect[iVar][4]])
+
 //            (std::abs((trk_tmp->fOuterPID - g_calib_pid[im][0]->GetPointY(pt_bin - 1)) / g_calib_pid[im][1]->GetPointY(pt_bin - 1)) < kOuterPIDcut[id_vect[iVar][4]])
             )
         ) continue;
         if (
-            ( ( (((trk_tmp->fSelMask & kCutTPCcls[id_vect[iVar][0]]) == kCutTPCcls[id_vect[iVar][0]]) || ((trk_tmp->fSelMask & kCutTPCcls2[id_vect[iVar][0]]) == kCutTPCcls2[id_vect[iVar][0]]) ) && kRequireTPCclsCut[id_vect[iVar][0]] ) || !kRequireTPCclsCut[id_vect[iVar][0]] ) &&
+1
+/*            ( ( (((trk_tmp->fSelMask & kCutTPCcls[id_vect[iVar][0]]) == kCutTPCcls[id_vect[iVar][0]]) || ((trk_tmp->fSelMask & kCutTPCcls2[id_vect[iVar][0]]) == kCutTPCcls2[id_vect[iVar][0]]) ) && kRequireTPCclsCut[id_vect[iVar][0]] ) || !kRequireTPCclsCut[id_vect[iVar][0]] ) &&
             ( ( (((trk_tmp->fSelMask & kCutChi2TPC[id_vect[iVar][1]]) == kCutChi2TPC[id_vect[iVar][1]]) || ((trk_tmp->fSelMask & kCutChi2TPC2[id_vect[iVar][1]]) == kCutChi2TPC2[id_vect[iVar][1]]) ) && kRequireChi2TPCCut[id_vect[iVar][1]] ) || !kRequireChi2TPCCut[id_vect[iVar][1]] ) &&
             ( ( ((trk_tmp->fSelMask & kCutDCAxy[id_vect[iVar][2]]) == kCutDCAxy[id_vect[iVar][2]] || (trk_tmp->fSelMask & kCutDCAxy2[id_vect[iVar][2]]) == kCutDCAxy2[id_vect[iVar][2]]) && kRequireDCAxyCut[id_vect[iVar][2]] ) || !kRequireDCAxyCut[id_vect[iVar][2]] ) &&
             ( ( ((trk_tmp->fSelMask & kCutDCAz[id_vect[iVar][3]]) == kCutDCAz[id_vect[iVar][3]] || (trk_tmp->fSelMask & kCutDCAz2[id_vect[iVar][3]]) == kCutDCAz2[id_vect[iVar][3]]) && kRequireDCAzCut[id_vect[iVar][3]] ) || !kRequireDCAzCut[id_vect[iVar][3]] )
+*/
 //            ( ( ((trk_tmp->fSelMask & kCutITSPID[iITSPID]) == kCutITSPID[iITSPID] || (trk_tmp->fSelMask & kCutITSPID2[iITSPID]) == kCutITSPID2[iITSPID]) && kRequireDCAzCut[iITSPID] ) || !kRequireITSPIDCut[iITSPID] ) &&
             //( ( ((trk_tmp->fSelMask & kCutTPCPID[iTPCPID]) == kCutDCAz[iTPCPID] || (trk_tmp->fSelMask & kCutTPCPID2[iTPCPID]) == kCutTPCPID2[iTPCPID]) && kRequireTPCPIDCut[iTPCPID] ) || !kRequireTPCPIDCut[iTPCPID] ) &&
           )

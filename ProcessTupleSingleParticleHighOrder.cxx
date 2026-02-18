@@ -25,7 +25,7 @@ void ProcessTupleSingleParticleHighOrder(const int smpl = 0, const int iVarMin =
     }
     if (!inVars) continue;
     const char* dir = kTriggerSel == 0x1 ? "MB" : "HM";
-    TFile *fin = TFile::Open(Form("%s/%s/LHC25ae_fullEv_%d_var_%d.root", "/home/mciacco/NetProtonCumulantsOO/results" /*kResDir*/, dir, sample, iVar));
+    TFile *fin = TFile::Open(Form("%s/%s/LHC25ae_full_%d_var_%d.root", "/home/mciacco/NetProtonCumulantsOO/results" /*kResDir*/, dir, sample, iVar)); // TODO: change name back to fullEv for mixing
 //    std::cout << fin->GetName() << std::endl;
 //    fin->ls();
     if (!fin || fin->TestBit(TFile::kZombie)){
@@ -35,7 +35,7 @@ void ProcessTupleSingleParticleHighOrder(const int smpl = 0, const int iVarMin =
       delete fin;
       continue;
     }
-    TFile fout(Form("%s/%s/output_sys_singleParticle_fullEv_%d_%d.root", kResDir, dir, sample, iVar), "recreate");
+    TFile fout(Form("%s/%s/output_sys_singleParticle_%d_%d.root", kResDir, dir, sample, iVar), "recreate");
 
     TNtupleD *tuple_qmoment = (TNtupleD*)fin->Get(Form("evtTuple_%d", iVar));
     TH1D *hCent = (TH1D*)fin->Get(Form("hCent_%d", smpl));

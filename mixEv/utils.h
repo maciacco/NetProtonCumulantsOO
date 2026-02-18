@@ -104,14 +104,14 @@ constexpr const char* kPartLabelExtend[1] = {"Proton"};
 
 int colors[] = {kRed, kBlue, kGreen, kOrange, kViolet, kTeal, kCyan, kAzure, kMagenta};
 
-const char *kEffPrFile = "prEff_567911_";
-constexpr float kDummyEffPr = 1.;
+const char *kEffPrFile = "prEff_567911";
+constexpr float kDummyEffPr = .6;
 constexpr const char* kSubsampleFlag = "_";
 const bool kMultV0M = true; //false;
 
 constexpr int kLimitSample = 1;
-constexpr int kLimitedSample = 100000000;
-const char *kDataDir = "../../../../data/mciacco/NetP/downloadsPosMix/";
+constexpr int kLimitedSample = 4000000;
+const char *kDataDir = "../../../../data/mciacco/NetP/downloadsSmall/";
 const char *kResDir = "/home/mciacco/NetProtonCumulantsOO/mixEv/results";
 //const char *kResDir = "results";
 const char *kCalibDir = "calib";
@@ -221,8 +221,10 @@ constexpr double kCentBinsSmallTmp[kNCentBinsSmallTmp + 1] = {0, 1, 2, 3, 4, 5, 
 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
  60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90};
 
-constexpr int kNCentBinsMidTmp = 20;
-constexpr double kCentBinsMidTmp[kNCentBinsMidTmp + 1] = {0., 5., 10., 15., 20., 25., 30., 35., 40., 45., 50., 55., 60., 65., 70., 75., 80., 85., 90., 95., 100.};
+//constexpr int kNCentBinsMidTmp = 20;
+//constexpr double kCentBinsMidTmp[kNCentBinsMidTmp + 1] = {0., 5., 10., 15., 20., 25., 30., 35., 40., 45., 50., 55., 60., 65., 70., 75., 80., 85., 90., 95., 100.};
+constexpr int kNCentBinsMidTmp = 9;
+constexpr double kCentBinsMidTmp[kNCentBinsMidTmp + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90};
 
 //constexpr int kNCentBinsSmall = 50;
 //constexpr float kCentBinsSmall[kNCentBinsSmall + 1] = {0.f, 1.f, 2.f, 3.f, 4.f, 5.f, 6.f, 7.f, 8.f, 9.f, 10.f, 11.f, 12.f, 13.f, 14.f, 15.f, 16.f, 17.f, 18.f, 19.f, 20.f, 21.f, 22.f, 23.f, 24.f, 25.f, 26.f, 27.f, 28.f, 29.f, 30.f, 31.f, 32.f, 33.f, 34.f, 35.f, 36.f, 37.f, 38.f, 39.f, 40.f, 41.f, 42.f, 43.f, 44.f, 45.f, 46.f, 47.f, 48.f, 49.f, 50.f};

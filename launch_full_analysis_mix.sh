@@ -1,5 +1,5 @@
-# generate commands (368 -> standard cuts)
-declare -a sys_vars=(368) #6 10 29 42 58 72 98 100 128 145 148 168 171 205 208 237 244 285 290 291 300 312 332 334 335 347 356 368 371 377 407 424 456 458 470 472 486 514 515 528 557 563 599 610 628 640 701)
+# generate commands (368 -> standard cuts 6 10 29 42)
+declare -a sys_vars=(58 72 98 100 128 145 148 168 171 205 208 237 244 285 290 291 300 312 332 334 335 347 356 368 371 377 407 424 456 458 470 472 486 514 515 528 557 563 599 610 628 640 701)
 
 for i in ${sys_vars[@]}; do
 
@@ -22,16 +22,16 @@ for i in ${sys_vars[@]}; do
     echo -e ". scripts/run_process_tuple.sh 0 ${i} ${v_po}\n. scripts/run_process_tuple.sh 1 ${i} ${v_po}\n. scripts/run_process_tuple.sh 2 ${i} ${v_po}\n. scripts/run_process_tuple.sh 3 ${i} ${v_po}\n. scripts/run_process_tuple.sh 4 ${i} ${v_po}\n. scripts/run_process_tuple.sh 5 ${i} ${v_po}\n. scripts/run_process_tuple.sh 6 ${i} ${v_po}\n. scripts/run_process_tuple.sh 7 ${i} ${v_po}\n. scripts/run_process_tuple.sh 8 ${i} ${v_po}\n. scripts/run_process_tuple.sh 9 ${i} ${v_po}\n. scripts/run_process_tuple.sh 10 ${i} ${v_po}\n. scripts/run_process_tuple.sh 11 ${i} ${v_po}\n. scripts/run_process_tuple.sh 12 ${i} ${v_po}\n. scripts/run_process_tuple.sh 13 ${i} ${v_po}\n. scripts/run_process_tuple.sh 14 ${i} ${v_po}\n. scripts/run_process_tuple.sh 15 ${i} ${v_po}\n. scripts/run_process_tuple.sh 16 ${i} ${v_po}\n. scripts/run_process_tuple.sh 17 ${i} ${v_po}\n. scripts/run_process_tuple.sh 18 ${i} ${v_po}\n. scripts/run_process_tuple.sh 19 ${i} ${v_po}" > cmdz_full
 
     # run read tree
-#    cat cmd_full | xargs -P 8 -I CMD bash -c CMD
+    cat cmd_full | xargs -P 8 -I CMD bash -c CMD
 
     # merge files
-#    cat merge | xargs -P 1 -I CMD bash -c CMD
+    cat merge | xargs -P 1 -I CMD bash -c CMD
 
     # run tuple2hist
     cat cmdz_full | xargs -P 20 -I CMD bash -c CMD
 
     # remove intermediate files
-#    rm -rf results/MB/LHC25ae_fullEv_*.root
+    rm -rf results/MB/LHC25ae_full_*.root
 
 done
 
