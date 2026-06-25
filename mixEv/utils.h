@@ -104,14 +104,14 @@ constexpr const char* kPartLabelExtend[1] = {"Proton"};
 
 int colors[] = {kRed, kBlue, kGreen, kOrange, kViolet, kTeal, kCyan, kAzure, kMagenta};
 
-const char *kEffPrFile = "prEff_567911";
+const char *kEffPrFile = "prEff_567911__";
 constexpr float kDummyEffPr = .6;
 constexpr const char* kSubsampleFlag = "_";
 const bool kMultV0M = true; //false;
 
-constexpr int kLimitSample = 1;
-constexpr int kLimitedSample = 4000000;
-const char *kDataDir = "../../../../data/mciacco/NetP/downloadsSmall/";
+constexpr int kLimitSample = 0;
+constexpr int kLimitedSample = 10000000;
+const char *kDataDir = "/data/mciacco/NetP/downloads_679097"; // 666799 for neg
 const char *kResDir = "/home/mciacco/NetProtonCumulantsOO/mixEv/results";
 //const char *kResDir = "results";
 const char *kCalibDir = "calib";

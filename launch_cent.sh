@@ -21,7 +21,7 @@ root -b -l <<EOF
 //PrEffwFD("LHC25h3_5679110_var", "", "prEff_567911_test", ${min}, ${max})
 
 .L ReadTree.cxx
-ReadTree(${ffname}, ${ofname}, ${min}, ${max}, false)
+ReadTree(${ffname}, ${ofname}, ${min}, ${max}, false) // move back to false for data runs
 //ReadTree("newTree_LHC18pp_20250221_HM", "LHC18ppTrig_HM", ${min}, ${max}, false)
 
 //.L ProcessTuple.cxx+

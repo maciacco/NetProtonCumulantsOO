@@ -65,7 +65,7 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
   const char* dir = kTriggerSel == 0x1 ? "MB" : "HM";
 
   TFile *fEffPr = isMCeff ? nullptr : TFile::Open(Form("%s/%s/%s_%d_%d.root", kResDir, dir, kEffPrFile, iVarMin, iVarMax)); // TODO: change after MC closure
-  TFile f(Form("%s/%s.root", /*kResDir*/ "/data/mciacco/NetP/downloadsSmall" /*"/home/mciacco/NetProtonCumulantsOO/mixEv/results"*/, fname)); //  TODO: change back after run on mixed event
+  TFile f(Form("%s%s.root", /*kResDir*/ "/data/mciacco/NetP/downloads_"/* "/home/mciacco/NetProtonCumulantsOO/mixEv/results"*/, fname)); //  TODO: change back after run on mixed event
 
   const int nF = iVarMax - iVarMin;
   TFile ***o = new TFile**[nSample];
@@ -324,12 +324,13 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
             float eta_MC = static_cast<float>(trk_tmp->fGenEtaMask) / 100.f;
             int ie_MC = hEtaTmp.FindBin(eta_MC);
             int im_MC = trk_tmp->fGenPt > 0 ? 1 : 0;
+// TODO: removed only for theFIST run. to be re-added for full run using anchored MC
             if (((trk_tmp->fSelMask & BIT(20)) != BIT(20)) && (source == kSources::kWD)) continue;
             if (((trk_tmp->fSelMask & BIT(22)) != BIT(22)) && (source == kSources::kPrim)) continue;
             hGenProton[im_MC][iVar - iVarMin]->Fill(cent, std::abs(trk_tmp->fGenPt), eta_MC);
             hGenProtonTrkl[im_MC][iVar - iVarMin]->Fill(fCBMultiplicity, std::abs(trk_tmp->fGenPt), eta_MC);
             if ( std::abs(trk_tmp->fGenPt) < kTOFptCut && std::abs(trk_tmp->fGenPt) > kPtLowLimitPr ) {
-              // std::cout << im_MC << std::endl;
+//               std::cout << im_MC << std::endl;
               qPr_1_gen_tmp[im_MC] += 1.;
               nPr_gen[im_MC] += 1;
             }
@@ -377,6 +378,9 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
           double eff = fEffPr ? hEffPr[im][ic - 1][ie - 1][iS][iVar - iVarMin]->GetBinContent(hEffPr[im][ic - 1][ie - 1][iS][iVar - iVarMin]->FindBin(std::abs(trk_tmp->fPt))) : kDummyEffPr;
           if (fEffPr && eff < 1.e-12) continue;
 //          if (im > 0.5 && !isMC && std::abs(trk_tmp->fPt) >= 1.f) {eff *= 0.97;} // test systematic effect on k1: TODO: remove for final results
+
+          // CHECK TRACKING UNCERTAINTY
+//          eff *= 0.98;
 
 // im == 1 ? im =  0 : im = 1; // TODO: remove for standard analysis: used only for pos mixing
           hRecProton[im][iVar - iVarMin]->Fill(cent, std::abs(trk_tmp->fPt), eta_, 1./eff);

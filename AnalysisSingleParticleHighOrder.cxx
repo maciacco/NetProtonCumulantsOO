@@ -94,7 +94,7 @@ void cumulant(double &mean, double &rms, const double *denom, const double *num,
   }
 }
 
-void AnalysisSingleParticleHighOrder(const char* period = "18", const char* obs = "k2k1")
+void AnalysisSingleParticleHighOrder(const char* period = "thefistCheck20260325", const char* obs = "k2k1")
 {
   TFile f(Form("out_sys_%s_finalBinning_singleParticleHighOrder_%s.root", period, obs), "recreate");
   std::string obs_str{obs};
@@ -124,6 +124,7 @@ void AnalysisSingleParticleHighOrder(const char* period = "18", const char* obs 
 
     #ifdef FILL_MC
       double k2sk_small_gen[kNSample][100];
+      double k1_small_gen[kNSample][100];
       double k2_small_gen[kNSample][100];
       double k3_small_gen[kNSample][100];
       double k4_small_gen[kNSample][100];
@@ -132,6 +133,7 @@ void AnalysisSingleParticleHighOrder(const char* period = "18", const char* obs 
       double k2sk_gen[10][kNSample];
       double k2_gen[10][kNSample];
       double k3_gen[10][kNSample];
+      double k1_gen[10][kNSample];
       double k4_gen[10][kNSample];
       double k5_gen[10][kNSample];
       double k6_gen[10][kNSample];
@@ -161,7 +163,7 @@ void AnalysisSingleParticleHighOrder(const char* period = "18", const char* obs 
     for(int sample = 0; sample < kNSample; sample++)
     {
       // if (sample == 0) {nSkip++; continue;}
-      const char* triggerDir = kTriggerSel == 0x1 ? "MB_SQM_approval_fullsys_evMixNeg" : "HM";
+      const char* triggerDir = kTriggerSel == 0x1 ? "MB" : "HM";
       TFile *fin = new TFile(Form("%s/%s/output_sys_singleParticle_%d_%d.root", kResDir, triggerDir, sample, iVar));
       TFile *fCent = TFile::Open(Form("%s/%s/LHC22f3Trig_HM%d_var_%d.root", kResDir, triggerDir, sample, iVar));
 
@@ -337,6 +339,7 @@ void AnalysisSingleParticleHighOrder(const char* period = "18", const char* obs 
                                   - (120. * Q3_small * powI(Q1_small, 3)) + (30. * powI(Q2_small, 3)) - (270. * powI(Q2_small, 2) * powI(Q1_small, 2)) + (360. * Q2_small * powI(Q1_small, 4)) - (120. * powI(Q1_small, 6));
 
         #ifdef FILL_MC
+          k1_small_gen[sample][i - 1] = N1->GetBinContent(i);
           k2sk_small_gen[sample][i - 1] = N1->GetBinContent(i);
           k2_small_gen[sample][i - 1] = N2->GetBinContent(i) - powI(N1->GetBinContent(i), 2);
           k3_small_gen[sample][i - 1] = N3->GetBinContent(i) - (3. * N2->GetBinContent(i) * N1->GetBinContent(i)) + (2. * powI(N1->GetBinContent(i), 3));
@@ -361,6 +364,7 @@ void AnalysisSingleParticleHighOrder(const char* period = "18", const char* obs 
 
         #ifdef FILL_MC
           k2sk_gen[i - 1][sample] = cbwc(k2sk_small_gen[sample], i - 1, kMultV0M ? hCent : hNtrkl);
+          k1_gen[i - 1][sample] = cbwc(k1_small_gen[sample], i - 1, kMultV0M ? hCent : hNtrkl);
           k2_gen[i - 1][sample] = cbwc(k2_small_gen[sample], i - 1, kMultV0M ? hCent : hNtrkl);
           k3_gen[i - 1][sample] = cbwc(k3_small_gen[sample], i - 1, kMultV0M ? hCent : hNtrkl);
           k4_gen[i - 1][sample] = cbwc(k4_small_gen[sample], i - 1, kMultV0M ? hCent : hNtrkl);
@@ -418,9 +422,9 @@ void AnalysisSingleParticleHighOrder(const char* period = "18", const char* obs 
         double rms_gen = 0.0;
         // cumulant_ratio(mean_gen, rms_gen, k2sk_gen[i - 1], k2_gen[i - 1], nSkip);
 //        cumulant_ratio(mean_gen, rms_gen, k2sk_gen[i - 1], k2_gen[i - 1], nSkip);
-        if (obs_str == "k2k1") cumulant_ratio(mean_gen, rms_gen, k2sk_gen[i - 1], k2_gen[i - 1], nSkip);
-        else if (obs_str == "k1") cumulant(mean_gen, rms_gen, k2sk_gen[i - 1], k2sk_gen[i - 1], nSkip);
-        else if (obs_str == "k2") cumulant(mean_gen, rms_gen, k2sk_gen[i - 1], k2_gen[i - 1], nSkip);
+        if (obs_str == "k2k1") cumulant_ratio(mean_gen, rms_gen, k1_gen[i - 1], k2_gen[i - 1], nSkip);
+        else if (obs_str == "k1") cumulant(mean_gen, rms_gen, k1_gen[i - 1], k1_gen[i - 1], nSkip);
+        else if (obs_str == "k2") cumulant(mean_gen, rms_gen, k1_gen[i - 1], k2_gen[i - 1], nSkip);
 
         g_gen.AddPoint(/*0.5 * (kCentBins[i - 1] + kCentBins[i])*/kTriggerSel == 0x1 ? mult[i - 1] : multHM[i - 1], mean_gen);
         g_gen.SetPointError(i - 1, 0, TMath::Sqrt(rms_gen / (( kNSample - nSkip) * (( kNSample - nSkip) - 1))));

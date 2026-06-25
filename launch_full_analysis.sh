@@ -9,7 +9,7 @@ for i in ${sys_vars[@]}; do
 
     v_po=$[ ${i} + 1 ]
 
-#    . launch.sh ${i} ${v_po}
+   . launch.sh ${i} ${v_po}
 
 # reactivate to rerun eff
     rm -rf results/MB/LHC25h3_*.root
@@ -21,7 +21,12 @@ for i in ${sys_vars[@]}; do
     v_po=$[ ${i} + 1 ]
 
 #    echo -e ". launch_cent.sh ${i} ${v_po} \"newTreeDataSmall_0\" \"LHC25ae_full_0_\"\n. launch_cent.sh ${i} ${v_po} \"newTreeDataSmall_1\" \"LHC25ae_full_1_\"\n. launch_cent.sh ${i} ${v_po} \"newTreeDataSmall_2\" \"LHC25ae_full_2_\"\n. launch_cent.sh ${i} ${v_po} \"newTreeDataSmall_3\" \"LHC25ae_full_3_\"\n. launch_cent.sh ${i} ${v_po} \"newTreeDataSmall_4\" \"LHC25ae_full_4_\"\n. launch_cent.sh ${i} ${v_po} \"newTreeDataSmall_5\" \"LHC25ae_full_5_\"\n. launch_cent.sh ${i} ${v_po} \"newTreeDataSmall_6\" \"LHC25ae_full_6_\"\n. launch_cent.sh ${i} ${v_po} \"newTreeDataSmall_7\" \"LHC25ae_full_7_\"" > cmd_full
-    echo -e ". launch_cent.sh ${i} ${v_po} \"newTree_LHC25ae_full_0\" \"LHC25ae_full_0_\"\n. launch_cent.sh ${i} ${v_po} \"newTree_LHC25ae_full_1\" \"LHC25ae_full_1_\"\n. launch_cent.sh ${i} ${v_po} \"newTree_LHC25ae_full_2\" \"LHC25ae_full_2_\"\n. launch_cent.sh ${i} ${v_po} \"newTree_LHC25ae_full_3\" \"LHC25ae_full_3_\"\n. launch_cent.sh ${i} ${v_po} \"newTree_LHC25ae_full_4\" \"LHC25ae_full_4_\"\n. launch_cent.sh ${i} ${v_po} \"newTree_LHC25ae_full_5\" \"LHC25ae_full_5_\"\n. launch_cent.sh ${i} ${v_po} \"newTree_LHC25ae_full_6\" \"LHC25ae_full_6_\"\n. launch_cent.sh ${i} ${v_po} \"newTree_LHC25ae_full_7\" \"LHC25ae_full_7_\"" > cmd_full
+
+# NEGMIX
+    echo -e ". launch_cent.sh ${i} ${v_po} \"666799/newTree_LHC25ae_full_0\" \"LHC25ae_full_0_\"\n. launch_cent.sh ${i} ${v_po} \"666799/newTree_LHC25ae_full_1\" \"LHC25ae_full_1_\"\n. launch_cent.sh ${i} ${v_po} \"666799/newTree_LHC25ae_full_2\" \"LHC25ae_full_2_\"\n. launch_cent.sh ${i} ${v_po} \"666799/newTree_LHC25ae_full_3\" \"LHC25ae_full_3_\"\n. launch_cent.sh ${i} ${v_po} \"666799/newTree_LHC25ae_full_4\" \"LHC25ae_full_4_\"\n. launch_cent.sh ${i} ${v_po} \"666799/newTree_LHC25ae_full_5\" \"LHC25ae_full_5_\"\n. launch_cent.sh ${i} ${v_po} \"666799/newTree_LHC25ae_full_6\" \"LHC25ae_full_6_\"\n. launch_cent.sh ${i} ${v_po} \"666799/newTree_LHC25ae_full_7\" \"LHC25ae_full_7_\"" > cmd_full
+
+#POSMIX
+#    echo -e ". launch_cent.sh ${i} ${v_po} \"679097/newTree_LHC25ae_full_0\" \"LHC25ae_full_0_\"\n. launch_cent.sh ${i} ${v_po} \"679097/newTree_LHC25ae_full_1\" \"LHC25ae_full_1_\"\n. launch_cent.sh ${i} ${v_po} \"679097/newTree_LHC25ae_full_2\" \"LHC25ae_full_2_\"\n. launch_cent.sh ${i} ${v_po} \"679097/newTree_LHC25ae_full_3\" \"LHC25ae_full_3_\"\n. launch_cent.sh ${i} ${v_po} \"679097/newTree_LHC25ae_full_4\" \"LHC25ae_full_4_\"\n. launch_cent.sh ${i} ${v_po} \"679097/newTree_LHC25ae_full_5\" \"LHC25ae_full_5_\"\n. launch_cent.sh ${i} ${v_po} \"679097/newTree_LHC25ae_full_6\" \"LHC25ae_full_6_\"\n. launch_cent.sh ${i} ${v_po} \"679097/newTree_LHC25ae_full_7\" \"LHC25ae_full_7_\"" > cmd_full
     echo -e "cd results/MB && . merge.sh ${i}\ncd /home/mciacco/NetProtonCumulantsOO" > merge
     echo -e ". scripts/run_process_tuple.sh 0 ${i} ${v_po}\n. scripts/run_process_tuple.sh 1 ${i} ${v_po}\n. scripts/run_process_tuple.sh 2 ${i} ${v_po}\n. scripts/run_process_tuple.sh 3 ${i} ${v_po}\n. scripts/run_process_tuple.sh 4 ${i} ${v_po}\n. scripts/run_process_tuple.sh 5 ${i} ${v_po}\n. scripts/run_process_tuple.sh 6 ${i} ${v_po}\n. scripts/run_process_tuple.sh 7 ${i} ${v_po}\n. scripts/run_process_tuple.sh 8 ${i} ${v_po}\n. scripts/run_process_tuple.sh 9 ${i} ${v_po}\n. scripts/run_process_tuple.sh 10 ${i} ${v_po}\n. scripts/run_process_tuple.sh 11 ${i} ${v_po}\n. scripts/run_process_tuple.sh 12 ${i} ${v_po}\n. scripts/run_process_tuple.sh 13 ${i} ${v_po}\n. scripts/run_process_tuple.sh 14 ${i} ${v_po}\n. scripts/run_process_tuple.sh 15 ${i} ${v_po}\n. scripts/run_process_tuple.sh 16 ${i} ${v_po}\n. scripts/run_process_tuple.sh 17 ${i} ${v_po}\n. scripts/run_process_tuple.sh 18 ${i} ${v_po}\n. scripts/run_process_tuple.sh 19 ${i} ${v_po}" > cmdz_full
 

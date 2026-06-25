@@ -15,6 +15,7 @@
 #include <TNtupleD.h>
 #include <TStopwatch.h>
 #include <TClonesArray.h>
+#include <TGraph.h>
 
 #include <deque>
 
@@ -88,6 +89,28 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
   kMultBinsMix[7] = std::vector<double>({0, 1, 2, 3, 4, 5, 7, 2000});
 
 
+
+/*  kMultBinsMix[0] = std::vector<double>({0, 58, 62, 64, 67, 69, 71, 74, 77, 81, 2000});
+  kMultBinsMix[1] = std::vector<double>({0, 41, 45, 47, 49, 51, 53, 55, 57, 61, 2000});
+  kMultBinsMix[2] = std::vector<double>({0, 31, 33, 35, 37, 39, 41, 42, 45, 48, 2000});
+  kMultBinsMix[3] = std::vector<double>({0, 23, 25, 27, 28, 30, 31, 33, 35, 37, 2000});
+  kMultBinsMix[4] = std::vector<double>({0, 17, 19, 20, 21, 23, 24, 25, 27, 29, 2000});
+  kMultBinsMix[5] = std::vector<double>({0, 12, 14, 15, 16, 17, 18, 19, 21, 23, 2000});
+  kMultBinsMix[6] = std::vector<double>({0, 8, 10, 11, 12, 13, 14, 15, 16, 18, 2000});
+  kMultBinsMix[7] = std::vector<double>({0, 6, 7, 8, 9, 10, 11, 12, 13, 2000});
+*/
+
+/*
+  kMultBinsMix[0] = std::vector<double>({0, 28, 30, 32, 33, 35, 36, 38, 40, 42, 2000});
+  kMultBinsMix[1] = std::vector<double>({0, 20, 22, 23, 25, 26, 27, 28, 30, 32, 2000});
+  kMultBinsMix[2] = std::vector<double>({0, 15, 16, 18, 19, 20, 21, 22, 24, 26, 2000});
+  kMultBinsMix[3] = std::vector<double>({0, 11, 12, 13, 14, 15, 16, 17, 19, 20, 2000});
+  kMultBinsMix[4] = std::vector<double>({0, 8, 9, 10, 11, 12, 13, 15, 16, 2000});
+  kMultBinsMix[5] = std::vector<double>({0, 6, 7, 8, 9, 10, 11, 13, 2000});
+  kMultBinsMix[6] = std::vector<double>({0, 4, 5, 6, 7, 8, 9, 10, 2000});
+  kMultBinsMix[7] = std::vector<double>({0, 3, 4, 5, 6, 7, 8, 2000});
+*/
+
 // SIM THEFIST
 /*  kMultBinsMix[0] = std::vector<double>({0, 16, 18, 19, 20, 21, 22, 24, 25, 27, 2000});
   kMultBinsMix[1] = std::vector<double>({0, 11, 13, 14, 15, 16, 17, 18, 19, 21, 2000});
@@ -104,7 +127,7 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
 
   const char* dir = kTriggerSel == 0x1 ? "MB" : "HM";
 
-  TFile f(Form("%s/%s.root", /*kResDir, */ /*"/home/mciacco/NetProtonCumulantsOO/results" */"/data/mciacco/NetP/downloadsSmall", fname)); // TODO: change dir for mixing in real data
+  TFile f(Form("%s/%s.root", kDataDir /*"/home/mciacco/NetProtonCumulantsOO/results/ft0m_neg"*/ /*"/mnt/temp/restore-data/data/mciacco/NetP/downloadsSmall"*/, fname)); // TODO: change dir for mixing in real data
   TFile fo(Form("%s/%s.root", kResDir, ofname), "recreate");
 
 
@@ -189,6 +212,9 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
   std::deque<miniEvent> evq;
   int iQ{0};
 
+//  TFile fcut("../out_file_cut.root");
+//  TGraph* gcut = (TGraph*)fcut.Get("cut_cent");
+
   auto selEv = [&](int e){
     Long64_t tentry = t->LoadTree(e);
     t->GetEntry(tentry);
@@ -198,6 +224,9 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
     if (cent > kMaxCent || cent < kMinCent) return false;
 
     if (std::abs(fZvtxMask) > kZvtxCut || std::abs(fZvtxMask) < kZvtxCutMin) return false;
+
+//    double cut = gcut->GetPointY(hCentSmallTmp.FindBin(cent) - 1);
+//    if (static_cast<int>(fNtracks) < cut) return false;
 
     return true;
   };
@@ -250,7 +279,10 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
         //double frac_pap = npap_tmp / ntrk_tmp; // fraction of protons in tracks
         if (gRandom->Uniform(ntrk_tmp) < npap_tmp) { // && npap_tmp > 0 && ntrk_tmp > 0) {
           int rndm_idx = gRandom->Uniform(static_cast<int>(evq[ievSamp].fTracks.size()));
-          if (evq[ievSamp].fTracks[rndm_idx].fPt < -0.4 && evq[ievSamp].fTracks[rndm_idx].fPt > -1.6) // for pos Mix :: TODO: change to < for neg tracks mixing
+//          if (evq[ievSamp].fTracks[rndm_idx].fGenPt > 0.4 && evq[ievSamp].fTracks[rndm_idx].fGenPt < 1.6)
+//          if (std::abs(evq[ievSamp].fTracks[rndm_idx].fGenPt) > 0.4 && std::abs(evq[ievSamp].fTracks[rndm_idx].fGenPt) < 1.6)
+//          if (evq[ievSamp].fTracks[rndm_idx].fPt < -0.4 && evq[ievSamp].fTracks[rndm_idx].fPt > -1.6) // for pos Mix :: TODO: change to < for neg tracks mixing
+            if (evq[ievSamp].fTracks[rndm_idx].fPt > 0.4 && evq[ievSamp].fTracks[rndm_idx].fPt < 1.6)
             evMxd.fTracks.emplace_back(evq[ievSamp].fTracks[rndm_idx]);
         }
         inspectedEvents++;

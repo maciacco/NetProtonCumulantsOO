@@ -17,7 +17,10 @@ for i in ${sys_vars[@]}; do
 
     v_po=$[ ${i} + 1 ]
 
-    echo -e ". launch_cent.sh ${i} ${v_po} \"theFist_fullEv_0_\" \"theFist_fullEv_0_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_1_\" \"theFist_fullEv_1_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_2_\" \"theFist_fullEv_2_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_3_\" \"theFist_fullEv_3_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_4_\" \"theFist_fullEv_4_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_5_\" \"theFist_fullEv_5_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_6_\" \"theFist_fullEv_6_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_7_\" \"theFist_fullEv_7_\"" > cmd_full
+
+    echo -e ". launch_cent.sh ${i} ${v_po} \"newTree0\" \"newTree0_\"\n. launch_cent.sh ${i} ${v_po} \"newTree1\" \"newTree1_\"\n. launch_cent.sh ${i} ${v_po} \"newTree2\" \"newTree2_\"\n. launch_cent.sh ${i} ${v_po} \"newTree3\" \"newTree3_\"\n. launch_cent.sh ${i} ${v_po} \"newTree4\" \"newTree4_\"\n. launch_cent.sh ${i} ${v_po} \"newTree5\" \"newTree5_\"\n. launch_cent.sh ${i} ${v_po} \"newTree6\" \"newTree6_\"\n. launch_cent.sh ${i} ${v_po} \"newTree7\" \"newTree7_\"" > cmd_full
+
+#    echo -e ". launch_cent.sh ${i} ${v_po} \"theFist_fullEv_0_\" \"theFist_fullEv_0_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_1_\" \"theFist_fullEv_1_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_2_\" \"theFist_fullEv_2_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_3_\" \"theFist_fullEv_3_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_4_\" \"theFist_fullEv_4_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_5_\" \"theFist_fullEv_5_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_6_\" \"theFist_fullEv_6_\"\n. launch_cent.sh ${i} ${v_po} \"theFist_fullEv_7_\" \"theFist_fullEv_7_\"" > cmd_full
     echo -e "cd results/MB && . merge.sh ${i}\ncd /home/mciacco/NetProtonCumulantsOO" > merge
     echo -e ". scripts/run_process_tuple.sh 0 ${i} ${v_po}\n. scripts/run_process_tuple.sh 1 ${i} ${v_po}\n. scripts/run_process_tuple.sh 2 ${i} ${v_po}\n. scripts/run_process_tuple.sh 3 ${i} ${v_po}\n. scripts/run_process_tuple.sh 4 ${i} ${v_po}\n. scripts/run_process_tuple.sh 5 ${i} ${v_po}\n. scripts/run_process_tuple.sh 6 ${i} ${v_po}\n. scripts/run_process_tuple.sh 7 ${i} ${v_po}\n. scripts/run_process_tuple.sh 8 ${i} ${v_po}\n. scripts/run_process_tuple.sh 9 ${i} ${v_po}\n. scripts/run_process_tuple.sh 10 ${i} ${v_po}\n. scripts/run_process_tuple.sh 11 ${i} ${v_po}\n. scripts/run_process_tuple.sh 12 ${i} ${v_po}\n. scripts/run_process_tuple.sh 13 ${i} ${v_po}\n. scripts/run_process_tuple.sh 14 ${i} ${v_po}\n. scripts/run_process_tuple.sh 15 ${i} ${v_po}\n. scripts/run_process_tuple.sh 16 ${i} ${v_po}\n. scripts/run_process_tuple.sh 17 ${i} ${v_po}\n. scripts/run_process_tuple.sh 18 ${i} ${v_po}\n. scripts/run_process_tuple.sh 19 ${i} ${v_po}" > cmdz_full
 
@@ -31,7 +34,7 @@ for i in ${sys_vars[@]}; do
     cat cmdz_full | xargs -P 20 -I CMD bash -c CMD
 
     # remove intermediate files
-    rm -rf results/MB/theFist_full_*.root
+#    rm -rf results/MB/theFist_full_*.root
 
 done
 
