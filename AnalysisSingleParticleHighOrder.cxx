@@ -394,7 +394,7 @@ void AnalysisSingleParticleHighOrder(const char* period = "thefistCheck20260325"
     #endif // FILL_MC;
 
     double multHM[]{31.25, -1};
-    double mult[]{5, 15, 25, 35, 45, 55, 65, 75, 85};
+    double mult[]{5, 15, 25, 35, 45, 55, 65, 75, 85, 95};
 //    double mult[]{18.63, 12.90, 10.03, 7.95, 6.32, 4.49, 2.54};
     //double mult[]{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,32.5,37.5};
     int nPoints = kMultV0M ? kNCentBins : kNTrklBins;

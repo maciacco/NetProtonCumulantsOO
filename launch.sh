@@ -7,7 +7,7 @@ root -b -l <<EOF
 
 // TODO: reactivate after closure
 .L ReadTree.cxx
-ReadTree("662611/newTree_LHC25h3_662611" /*"newTree_LHC25h3_613747"*/ /*"newTreemc"*/, "LHC25h3_662611", ${min}, ${max}, true, true)
+ReadTree("newTree_AO2DMC" /*"newTree_LHC25h3_613747"*/ /*"newTreemc"*/, "LHC25h3_662611", ${min}, ${max}, true, true)
 
 ///.L ReadTree.cxx
 ///ReadTree("newTree_LHC22f3_20250221", "LHC22f3_wd", ${min}, ${max}, true, 1)

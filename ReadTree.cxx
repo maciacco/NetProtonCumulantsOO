@@ -65,7 +65,7 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
   const char* dir = kTriggerSel == 0x1 ? "MB" : "HM";
 
   TFile *fEffPr = isMCeff ? nullptr : TFile::Open(Form("%s/%s/%s_%d_%d.root", kResDir, dir, kEffPrFile, iVarMin, iVarMax)); // TODO: change after MC closure
-  TFile f(Form("%s%s.root", /*kResDir*/ "/data/mciacco/NetP/downloads_"/* "/home/mciacco/NetProtonCumulantsOO/mixEv/results"*/, fname)); //  TODO: change back after run on mixed event
+  TFile f(Form("%s%s.root", /*kResDir*/ "/data/mciacco/NetP/PPrun3/"/* "/home/mciacco/NetProtonCumulantsOO/mixEv/results"*/, fname)); //  TODO: change back after run on mixed event
 
   const int nF = iVarMax - iVarMin;
   TFile ***o = new TFile**[nSample];
@@ -271,8 +271,8 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
 
 //    if (static_cast<int>(fCBMultiplicity < 6)) continue; // only for checks on secondary population of events
 
-    if (static_cast<int>(fCentrality) > 79) continue;
-    double cent = hCentSmallTmp.GetBinCenter(static_cast<int>(fCentrality) + 1);
+    if (static_cast<int>(fCentrality) > 100) continue;
+    double cent = hCentSmallTmp.GetBinCenter(static_cast<int>(fCentrality) + .1);
     // std::cout << cent << std::endl;
     if (cent > kMaxCent || cent < kMinCent) continue;
 
@@ -283,7 +283,7 @@ void ReadTree(const char* fname = "newTree_noTOF", const char* ofname = "LHC18pp
     }
 */
 //    if (!((fTriggerMask & kTriggerSel) == kTriggerSel) && !isMC) {
-//      continue;
+//      continue;x
 //    }
 
     int ic = hCentTmp.FindBin(cent + 0.005f);

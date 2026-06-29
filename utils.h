@@ -110,9 +110,9 @@ constexpr const char* kSubsampleFlag = "_";
 const bool kMultV0M = true; //false;
 
 constexpr int kLimitSample = 0;
-constexpr int kLimitedSample = 1000000;
+constexpr int kLimitedSample = 100000000;
 const char *kDataDir = "data";
-const char *kResDir = "/home/mciacco/NetProtonCumulantsOO/results";
+const char *kResDir = "/home/mciacco/NetProtonCumulantsPPrun3/NetProtonCumulantsOO/results";
 //const char *kResDir = "results";
 const char *kCalibDir = "calib";
 constexpr bool kUseIndex = false;
@@ -122,8 +122,8 @@ constexpr int kNSample = 20;
 
 // constexpr int kNCentBins = 2;
 // constexpr double kCentBins[kNCentBins + 1] = {0.f, 0.1f, 100.f};
-constexpr int kNCentBins = 8;
-constexpr double kCentBins[kNCentBins + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80};
+constexpr int kNCentBins = 10;
+constexpr double kCentBins[kNCentBins + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
 
 //constexpr int kNCentBins = 100;
 //constexpr double kCentBins[kNCentBins + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
@@ -139,13 +139,13 @@ constexpr double kTrklBins[kNTrklBins + 1] = /* {0, 1.f, 2.f, 3.f, 4.f, 5.f, 6.f
 
 constexpr uint8_t kTriggerSel = 0x1; //0x1;
 constexpr int kNEtaBins = 1;
-constexpr int kNBinsPt = 20;
+constexpr int kNBinsPt = 10;
 constexpr int kNBinsPID = 201;
 constexpr int kNVtxBins = 8;
 constexpr int kMultBins = 30;
-constexpr double kMinEta = -0.4f; // TODO: change back to large (-0.8)
+constexpr double kMinEta = -0.8f; // TODO: change back to large (-0.8)
 constexpr double kMinMult = 0.f;
-constexpr double kDeltaEta = 0.8; // TODO: change back to large (1.6)
+constexpr double kDeltaEta = 1.6; // TODO: change back to large (1.6)
 constexpr double kMinPt = 0.5f;
 constexpr double kMinVtx = -100.f;
 constexpr double kDeltaPt = 0.05f;
@@ -164,10 +164,10 @@ constexpr int kNTPCPID = 3;
 constexpr double kMaxCent = 80;
 constexpr double kMinCent = 0;
 
-constexpr int8_t kEtaCut = 40; // TODO: change back to large range (80)
+constexpr int8_t kEtaCut = 80; // TODO: change back to large range (80)
 constexpr int8_t kEtaCutMin = 0;
 constexpr float kPtLowLimitPr = .5f;
-constexpr float kTOFptCut = 1.5f;
+constexpr float kTOFptCut = 1.f;
 constexpr int8_t kZvtxCut[] = {80, 90, 100};
 constexpr int8_t kZvtxCutMin = 0;
 constexpr float kOuterPIDcut[] = {2.f, 2.5f, 3.f};
@@ -208,8 +208,8 @@ constexpr bool kRequireTPCPIDCut[] = {true, true, false};
 
 //constexpr int kNCentBinsSmall = 2;
 //constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0.f, 0.1f, 100.f};
-constexpr int kNCentBinsSmall = 8;
-constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80};
+constexpr int kNCentBinsSmall = 10;
+constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
 /*constexpr int kNCentBinsSmall = 80;
 constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
@@ -222,10 +222,10 @@ constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 
 // 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
 //93, 94, 95, 96, 97, 98, 99, 100};
 
-constexpr int kNCentBinsSmallTmp = 80;
+constexpr int kNCentBinsSmallTmp = 100;
 constexpr double kCentBinsSmallTmp[kNCentBinsSmallTmp + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
- 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80}; // , 81, 82, 83, 84, 85, 86, 87, 88, 89, 90};
+ 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100.};
 
 constexpr int kNCentBinsMidTmp = 20;
 constexpr double kCentBinsMidTmp[kNCentBinsMidTmp + 1] = {0., 5., 10., 15., 20., 25., 30., 35., 40., 45., 50., 55., 60., 65., 70., 75., 80., 85., 90., 95., 100.};

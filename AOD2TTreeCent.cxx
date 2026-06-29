@@ -5,7 +5,7 @@
 #include <TFile.h>
 #include "utils.h"
 
-void AOD2TTreeCent(const char *inFile = "../../../../data/mciacco/NetP/downloads_679097/AO2D8", const char *outFile = "newTree_AO2D8" /*"../../../../data/mciacco/NetP/downloads/newTree_AO2D0"*/, const bool isMC = false){
+void AOD2TTreeCent(const char *inFile = "AO2Dmerged", const char *outFile = "newTree__AO2D" /*"../../../../data/mciacco/NetP/downloads/newTree_AO2D0"*/, const bool isMC = false){
 //  TFile *fout = TFile::Open(Form("%s/%s.root", kResDir, outFile), "recreate");
 
   TFile *fout[kNCentBins];

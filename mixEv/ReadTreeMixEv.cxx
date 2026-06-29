@@ -30,6 +30,19 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
 
   std::array<std::vector<double>, kNCentBins> kMultBinsMix;
 
+// PP
+  kMultBinsMix[0] = std::vector<double>({0, 1, 2, 3, 4, 5, 6, 7, 2000});
+  kMultBinsMix[1] = std::vector<double>({0, 1, 2, 3, 4, 5, 6, 2000});
+  kMultBinsMix[2] = std::vector<double>({0, 1, 2, 3, 4, 5, 2000});
+  kMultBinsMix[3] = std::vector<double>({0, 1, 2, 3, 4, 5, 2000});
+  kMultBinsMix[4] = std::vector<double>({0, 1, 2, 3, 4, 2000});
+  kMultBinsMix[5] = std::vector<double>({0, 1, 2, 3, 4, 2000});
+  kMultBinsMix[6] = std::vector<double>({0, 1, 2, 3, 2000});
+  kMultBinsMix[7] = std::vector<double>({0, 1, 2, 3, 2000});
+  kMultBinsMix[8] = std::vector<double>({0, 1, 2, 3, 2000});
+  kMultBinsMix[9] = std::vector<double>({0, 1, 2, 3, 2000});
+
+
 // POS TRACKS
 /*  kMultBinsMix[0] = std::vector<double>({0, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 37, 40, 200});
   kMultBinsMix[1] = std::vector<double>({0, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 30, 200});
@@ -79,7 +92,7 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
 */
 
 // DATA OO
-  kMultBinsMix[0] = std::vector<double>({0, 17, 20, 22, 24, 26, 27, 29, 32, 36, 2000});
+/*  kMultBinsMix[0] = std::vector<double>({0, 17, 20, 22, 24, 26, 27, 29, 32, 36, 2000});
   kMultBinsMix[1] = std::vector<double>({0, 12, 14, 16, 17, 19, 20, 22, 24, 27, 2000});
   kMultBinsMix[2] = std::vector<double>({0, 9, 11, 12, 13, 14, 16, 17, 19, 21, 2000});
   kMultBinsMix[3] = std::vector<double>({0, 6, 8, 9, 10, 11, 12, 13, 15, 17, 2000});
@@ -87,7 +100,7 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
   kMultBinsMix[5] = std::vector<double>({0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 2000});
   kMultBinsMix[6] = std::vector<double>({0, 1, 2, 3, 4, 5, 6, 7, 8, 2000});
   kMultBinsMix[7] = std::vector<double>({0, 1, 2, 3, 4, 5, 7, 2000});
-
+*/
 
 
 /*  kMultBinsMix[0] = std::vector<double>({0, 58, 62, 64, 67, 69, 71, 74, 77, 81, 2000});
@@ -121,6 +134,8 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
   kMultBinsMix[6] = std::vector<double>({0, 2, 3, 4, 5, 6, 7, 2000});
   kMultBinsMix[7] = std::vector<double>({0, 2, 3, 4, 5, 6, 2000});
 */
+
+  
 
   TStopwatch w;
   w.Start();
@@ -219,8 +234,8 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
     Long64_t tentry = t->LoadTree(e);
     t->GetEntry(tentry);
 
-    if (static_cast<int>(fV0Multiplicity) > 79) return false;
-    double cent = hCentSmallTmp.GetBinCenter(static_cast<int>(fV0Multiplicity) + 1);
+    if (static_cast<int>(fV0Multiplicity) > 100 || static_cast<int>(fV0Multiplicity) < 0) return false;
+    double cent = hCentSmallTmp.GetBinCenter(static_cast<int>(fV0Multiplicity) + .1);
     if (cent > kMaxCent || cent < kMinCent) return false;
 
     if (std::abs(fZvtxMask) > kZvtxCut || std::abs(fZvtxMask) < kZvtxCutMin) return false;
@@ -247,7 +262,7 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
 
     if (evq.empty() || (jev >= nEntries)) break;
 
-    double cent = hCentSmallTmp.GetBinCenter(static_cast<int>(evq.front().fV0Multiplicity) + 1);
+    double cent = hCentSmallTmp.GetBinCenter(static_cast<int>(evq.front().fV0Multiplicity) + .1);
 
     int ic = hCentTmp.FindBin(cent + 0.005f); // -> to be taken from the front of the deque
     int ic_sm = hCentSmallTmp.FindBin(cent + 0.005f);
@@ -281,8 +296,8 @@ void ReadTreeMixEv(const char* fname = "newTree_noTOF", const char* ofname = "LH
           int rndm_idx = gRandom->Uniform(static_cast<int>(evq[ievSamp].fTracks.size()));
 //          if (evq[ievSamp].fTracks[rndm_idx].fGenPt > 0.4 && evq[ievSamp].fTracks[rndm_idx].fGenPt < 1.6)
 //          if (std::abs(evq[ievSamp].fTracks[rndm_idx].fGenPt) > 0.4 && std::abs(evq[ievSamp].fTracks[rndm_idx].fGenPt) < 1.6)
-//          if (evq[ievSamp].fTracks[rndm_idx].fPt < -0.4 && evq[ievSamp].fTracks[rndm_idx].fPt > -1.6) // for pos Mix :: TODO: change to < for neg tracks mixing
-            if (evq[ievSamp].fTracks[rndm_idx].fPt > 0.4 && evq[ievSamp].fTracks[rndm_idx].fPt < 1.6)
+          if (evq[ievSamp].fTracks[rndm_idx].fPt < -0.4 && evq[ievSamp].fTracks[rndm_idx].fPt > -1.1) // for pos Mix :: TODO: change to < for neg tracks mixing
+//            if (evq[ievSamp].fTracks[rndm_idx].fPt > 0.4 && evq[ievSamp].fTracks[rndm_idx].fPt < 1.6)
             evMxd.fTracks.emplace_back(evq[ievSamp].fTracks[rndm_idx]);
         }
         inspectedEvents++;

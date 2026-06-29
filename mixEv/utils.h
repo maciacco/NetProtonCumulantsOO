@@ -104,15 +104,15 @@ constexpr const char* kPartLabelExtend[1] = {"Proton"};
 
 int colors[] = {kRed, kBlue, kGreen, kOrange, kViolet, kTeal, kCyan, kAzure, kMagenta};
 
-const char *kEffPrFile = "prEff_567911__";
-constexpr float kDummyEffPr = .6;
+const char *kEffPrFile = "prEff_662611"; // TODO:revert name for usual runs
+constexpr float kDummyEffPr = 1.;
 constexpr const char* kSubsampleFlag = "_";
 const bool kMultV0M = true; //false;
 
 constexpr int kLimitSample = 0;
-constexpr int kLimitedSample = 10000000;
-const char *kDataDir = "/data/mciacco/NetP/downloads_679097"; // 666799 for neg
-const char *kResDir = "/home/mciacco/NetProtonCumulantsOO/mixEv/results";
+constexpr int kLimitedSample = 100000000;
+const char *kDataDir = "/data/mciacco/NetP/PPrun3";
+const char *kResDir = "/home/mciacco/NetProtonCumulantsPPrun3/NetProtonCumulantsOO/mixEv/results";
 //const char *kResDir = "results";
 const char *kCalibDir = "calib";
 constexpr bool kUseIndex = false;
@@ -122,8 +122,8 @@ constexpr int kNSample = 20;
 
 // constexpr int kNCentBins = 2;
 // constexpr double kCentBins[kNCentBins + 1] = {0.f, 0.1f, 100.f};
-constexpr int kNCentBins = 9;
-constexpr double kCentBins[kNCentBins + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90};
+constexpr int kNCentBins = 10;
+constexpr double kCentBins[kNCentBins + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
 
 //constexpr int kNCentBins = 100;
 //constexpr double kCentBins[kNCentBins + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
@@ -139,18 +139,18 @@ constexpr double kTrklBins[kNTrklBins + 1] = /* {0, 1.f, 2.f, 3.f, 4.f, 5.f, 6.f
 
 constexpr uint8_t kTriggerSel = 0x1; //0x1;
 constexpr int kNEtaBins = 1;
-constexpr int kNBinsPt = 20;
-constexpr int kNBinsPID = 50;
+constexpr int kNBinsPt = 10;
+constexpr int kNBinsPID = 201;
 constexpr int kNVtxBins = 8;
 constexpr int kMultBins = 30;
-constexpr double kMinEta = -0.8f;
+constexpr double kMinEta = -0.8f; // TODO: change back to large (-0.8)
 constexpr double kMinMult = 0.f;
-constexpr double kDeltaEta = 1.6f;
+constexpr double kDeltaEta = 1.6; // TODO: change back to large (1.6)
 constexpr double kMinPt = 0.5f;
 constexpr double kMinVtx = -100.f;
 constexpr double kDeltaPt = 0.05f;
 constexpr double kMinPID = -5.f;
-constexpr double kDeltaPID = 0.175f;
+constexpr double kDeltaPID = 0.049751244; // 0.175f;
 constexpr double kDeltaVtx = 25.f;
 constexpr double kDeltaMult = 4.f;
 
@@ -161,15 +161,16 @@ constexpr int kNDCAz = 3;
 constexpr int kNITSPID = 3;
 constexpr int kNTPCPID = 3;
 
-constexpr double kMaxCent = 80;
+constexpr double kMaxCent = 100;
 constexpr double kMinCent = 0;
 
-constexpr int8_t kEtaCut = 80;
+constexpr int8_t kEtaCut = 80; // TODO: change back to large range (80)
 constexpr int8_t kEtaCutMin = 0;
-constexpr float kPtLowLimitPr = 0.5f;
-constexpr float kTOFptCut = 1.5f;
-constexpr int8_t kZvtxCut = 99;
+constexpr float kPtLowLimitPr = .5f;
+constexpr float kTOFptCut = 1.f;
+constexpr int8_t kZvtxCut = 100;
 constexpr int8_t kZvtxCutMin = 0;
+constexpr float kOuterPIDcut[] = {2.f, 2.5f, 3.f};
 
 // variations
 // tpc cls
@@ -207,8 +208,13 @@ constexpr bool kRequireTPCPIDCut[] = {true, true, false};
 
 //constexpr int kNCentBinsSmall = 2;
 //constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0.f, 0.1f, 100.f};
-constexpr int kNCentBinsSmall = 9;
-constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90};
+constexpr int kNCentBinsSmall = 10;
+constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
+/*constexpr int kNCentBinsSmall = 80;
+constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
+ 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80}; 
+*/
 
 //constexpr int kNCentBinsSmall = 100;
 //constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
@@ -216,15 +222,13 @@ constexpr double kCentBinsSmall[kNCentBinsSmall + 1] = {0, 10, 20, 30, 40, 50, 6
 // 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
 //93, 94, 95, 96, 97, 98, 99, 100};
 
-constexpr int kNCentBinsSmallTmp = 90;
+constexpr int kNCentBinsSmallTmp = 100;
 constexpr double kCentBinsSmallTmp[kNCentBinsSmallTmp + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
- 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90};
+ 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100.};
 
-//constexpr int kNCentBinsMidTmp = 20;
-//constexpr double kCentBinsMidTmp[kNCentBinsMidTmp + 1] = {0., 5., 10., 15., 20., 25., 30., 35., 40., 45., 50., 55., 60., 65., 70., 75., 80., 85., 90., 95., 100.};
-constexpr int kNCentBinsMidTmp = 9;
-constexpr double kCentBinsMidTmp[kNCentBinsMidTmp + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90};
+constexpr int kNCentBinsMidTmp = 10;
+constexpr double kCentBinsMidTmp[kNCentBinsMidTmp + 1] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100}; // {0., 5., 10., 15., 20., 25., 30., 35., 40., 45., 50., 55., 60., 65., 70., 75., 80., 85., 90., 95., 100.};
 
 //constexpr int kNCentBinsSmall = 50;
 //constexpr float kCentBinsSmall[kNCentBinsSmall + 1] = {0.f, 1.f, 2.f, 3.f, 4.f, 5.f, 6.f, 7.f, 8.f, 9.f, 10.f, 11.f, 12.f, 13.f, 14.f, 15.f, 16.f, 17.f, 18.f, 19.f, 20.f, 21.f, 22.f, 23.f, 24.f, 25.f, 26.f, 27.f, 28.f, 29.f, 30.f, 31.f, 32.f, 33.f, 34.f, 35.f, 36.f, 37.f, 38.f, 39.f, 40.f, 41.f, 42.f, 43.f, 44.f, 45.f, 46.f, 47.f, 48.f, 49.f, 50.f};
@@ -232,7 +236,11 @@ constexpr int kNTrklBinsSmall = 51;
 constexpr double kTrklBinsSmall[kNTrklBinsSmall + 1] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 200};
 
 // systematics vars
-constexpr int kNVar = 42;
-constexpr int kVar[kNVar + 1] = {368, 81, 87, 93, 99, 105, 111, 117, 123, 129, 135, 141, 147, 153, 159, 327, 333, 339, 345, 351, 357, 363, 369, 375, 381, 387, 393, 399, 567, 573, 579, 585, 591, 597, 603, 609, 615, 621, 627, 633, 639, 645};
+constexpr int kNVar = 47; // TODO: revert to 47
+//constexpr int kVar[kNVar + 1] = {364, 81, 87, 93, 99, 105, 111, 117, 123, 129, 135, 141, 147, 153, 159, 327, 333, 339, 345, 351, 357, 363, 366, 369, 375, 381, 387, 393, 399, 567, 573, 579, 585, 591, 597, 603, 609, 615, 621, 627, 633, 639, 645};
+constexpr int kVar[kNVar] = {// TODO: remove from vector
+368,
+6, 10, 29, 42, 58, 72, 98, 100, 128, 145, 148, 168, 171, 205, 208, 237, 244, 285, 290, 291, 300, 312, 332,
+334, 335, 347, 356, 371, 377, 407, 424, 456, 458, 470, 472, 486, 514, 515, 528, 557, 563, 599, 610, 628, 640, 701};
 
 #endif
